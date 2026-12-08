@@ -1,0 +1,24 @@
+{
+  // WorkBuddy 项目级 MCP 配置模板
+  // 用法：复制到 <仓库根>/.workbuddy/mcp.json
+  // .workbuddy/ 被 .gitignore 整目录忽略，复制过去的 mcp.json 不会入库，
+  // 主机名只留在你本机——这是有意为之，不要把真实主机名提交。
+
+  "mcpServers": {
+    "ssh-pi": {
+      "type": "stdio",
+      // Windows 上若 node 不在 PATH，改成 node.exe 的绝对路径，例如：
+      //   "C:\\Program Files\\nodejs\\node.exe"
+      "command": "node",
+      // WorkBuddy 文档未说明 args 是否展开变量，这里用相对路径
+      // （相对仓库根解析）。若启动失败，直接写绝对路径：
+      //   "C:\\D\\PCS_Bugfixes\\Repos\\Driver_Home_Repo\\mcp\\ssh-pi-server\\server.js"
+      "args": ["./mcp/ssh-pi-server/server.js"],
+      "env": {
+        // 必填。值为 ~/.ssh/config 里的别名，或 user@host。
+        // 未设置时 server 会启动，但调用任何 ssh_* 工具都会返回明确错误。
+        "PI_SSH_HOST": "<your-pi-host>"
+      }
+    }
+  }
+}

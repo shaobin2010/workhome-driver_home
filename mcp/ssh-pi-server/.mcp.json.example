@@ -1,0 +1,23 @@
+{
+  // Claude Code / CodeBuddy CLI 项目级 MCP 配置模板
+  // 用法：复制到仓库根目录，改名为 .mcp.json
+  // 两家都读项目根的 .mcp.json；不要改文件名以外的结构。
+
+  "mcpServers": {
+    "ssh-pi": {
+      "type": "stdio",
+      "command": "node",
+      // ${VAR:-default} 两家都支持。设 PI_REPO_ROOT 为你的仓库绝对路径；
+      // 未设时用 "."（相对 agent 启动目录，通常是仓库根）。
+      // 如果你的环境不展开变量，直接把下面改成绝对路径，例如：
+      //   "C:/D/PCS_Bugfixes/Repos/Driver_Home_Repo/mcp/ssh-pi-server/server.js"
+      // Windows 上若 node 不在 PATH，把 command 改成 node.exe 的绝对路径。
+      "args": ["${PI_REPO_ROOT:-.}/mcp/ssh-pi-server/server.js"],
+      "env": {
+        // 必填。值为 ~/.ssh/config 里的别名，或 user@host。
+        // 未设置时 server 会启动，但调用任何 ssh_* 工具都会返回明确错误。
+        "PI_SSH_HOST": "<your-pi-host>"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  // opencode 项目级 MCP 配置模板（V2 结构）
+  // 用法：把本文件内容合并进 <仓库根>/opencode.json 的 mcp.servers，
+  //       或直接复制为 opencode.json（若仓库还没有该文件）。
+  // 注意：server 名必须放在 mcp.servers 下，不要直接放在 mcp 下。
+
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "ssh-pi": {
+        "type": "local",
+        // command 是数组：可执行文件 + 参数。
+        "command": ["node", "./mcp/ssh-pi-server/server.js"],
+        // cwd 相对 workspace（仓库根）解析，正好指向 server.js 所在位置。
+        "cwd": ".",
+        // 环境变量字段名是 environment，不是 env。
+        // 必填。值为 ~/.ssh/config 里的别名，或 user@host。
+        // 可用 {env:NAME} 引用系统环境变量；未设置时调用 ssh_* 工具会返回明确错误。
+        "environment": {
+          "PI_SSH_HOST": "<your-pi-host>"
+        },
+        // 旧版 server 跳过 2026-07-28 探测，避免启动超时。
+        "protocol": "legacy"
+      }
+    }
+  }
+}
